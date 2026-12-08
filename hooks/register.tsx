@@ -40,6 +40,19 @@ const SOUND: Sound = { ambience: { reverb: 0.35, layers: [{ wave: 'pink', drone:
 // Set once a Claude Code from before theme sound has refused it.
 let isSoundRefused = false
 
+
+// Where the scene's clock hands point at this computer's time: each hand as the two parts of its
+// direction (across, then up), which is what the shader's `values` take.
+const clockHands = (): { hourX: number; hourY: number; minuteX: number; minuteY: number } => {
+  const now = new Date()
+  const minute = now.getMinutes() + now.getSeconds() / 60
+  const hourTurn = (((now.getHours() % 12) + minute / 60) / 12) * 2 * Math.PI
+  const minuteTurn = (minute / 60) * 2 * Math.PI
+
+  return { hourX: Math.sin(hourTurn), hourY: Math.cos(hourTurn), minuteX: Math.sin(minuteTurn), minuteY: Math.cos(minuteTurn) }
+}
+// Set once the minute timer is running, so a second session.start does not start another.
+let isTicking = false
 // The theme stands for the session; re-send it when a client attaches so one that joined late gets it.
 async function applyLook($: EngineInterface): Promise<void> {
   let set: Awaited<ReturnType<EngineInterface['theme']['set']>> | undefined
@@ -63,6 +76,10 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
     await applyLook($)
+    if (!isTicking) {
+      isTicking = true
+      $.clock.every(60_000, () => $.ui.invalidate('ui.render'))
+    }
 
     return next(e)
   })
@@ -92,8 +109,8 @@ export const register: Register = on => {
     // back to it under Reduce Motion or on a weak GPU, so it is a finished picture by itself.
     // The engine finds the file by reading this source: the element must be named Shader and the
     // path written out as a string.
-    const { Shader } = $.ui.resolve(e) as unknown as { Shader?: ElementConstructor<{ module: string }> }
+    const { Shader } = $.ui.resolve(e) as unknown as { Shader?: ElementConstructor<{ module: string; values?: Record<string, number> }> }
 
-    return Shader === undefined ? still : <Shader module="./shader.ts">{still}</Shader>
+    return Shader === undefined ? still : <Shader module="./shader.ts" values={clockHands()}>{still}</Shader>
   })
 }

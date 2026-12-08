@@ -12,7 +12,11 @@
 // ring out across the page.
 // One pass, plain numbers. Every mark is a distance to a line, a ring or an outline in one of
 // four pencils; the nearest of each colour is drawn with a broken, grainy stroke.
-import { abs, clamp, floor, fract, max, min, mix, picture, pointers, shader, sin, size, sqrt, time, vec4 } from 'claude-code/shader'
+import { abs, clamp, floor, fract, max, min, mix, picture, pointers, shader, sin, size, sqrt, time, values, vec4 } from 'claude-code/shader'
+
+// Where the wall clock's hands point, set by the theme from this computer's time once a minute:
+// each hand as the two parts of its direction, so a hand never has to swing back round the dial.
+const hands = values({ hourX: [-1, 1], hourY: [-1, 1], minuteX: [-1, 1], minuteY: [-1, 1] })
 
 // A well-mixed number from 0 to 1 for a pair of whole numbers, with no trigonometry.
 const hash = (x: number, y: number) => {
@@ -206,7 +210,8 @@ const page = picture(p => {
   const leftX = wide * 0.25
   const lx = x - leftX
   if (abs(lx) < 16 && y > 10 && y < 92) {
-    // The clock: a face, four ticks, an hour hand, a minute hand, and a second hand in orange.
+    // The clock: a face, four ticks, an hour hand and a minute hand that show the real time, and a
+    // second hand in orange that ticks on the shader's own count of seconds.
     const kx = lx + 5.5
     const ky = y - 79.5
     if (abs(kx) < 8.5 && abs(ky) < 8.5) {
@@ -216,7 +221,9 @@ const page = picture(p => {
       const b = min(abs(kx), abs(ky))
       white = min(white, a > 5.3 && a < 6.2 ? b : 99)
       const hand = (turn: number, reach: number) => line(kx, ky, 0, 0, reach * sin(turn), reach * sin(turn + 1.5708))
-      white = min(white, min(hand(time * 0.000145 + 1.1, 3), hand(time * 0.001745 + 4.2, 4.7)))
+      const hourLong = sqrt(hands.hourX * hands.hourX + hands.hourY * hands.hourY) + 0.001
+      const minuteLong = sqrt(hands.minuteX * hands.minuteX + hands.minuteY * hands.minuteY) + 0.001
+      white = min(white, min(line(kx, ky, 0, 0, 3 * hands.hourX / hourLong, 3 * hands.hourY / hourLong), line(kx, ky, 0, 0, 4.7 * hands.minuteX / minuteLong, 4.7 * hands.minuteY / minuteLong)))
       orange = min(orange, hand(floor(time) * 0.10472, 5.4) * 1.2)
     }
     // The shelf: a board on two brackets, books standing along it, and a plant at the end.
