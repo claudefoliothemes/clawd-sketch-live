@@ -20,7 +20,7 @@ A hand-drawn theme for the Claude Code desktop app: Clawd at a laptop, drawn in 
   | Startled | when you press | wide eyes, a hop, and a "!" |
 
 - **Your pointer.** Clawd's eyes follow it, and a press sends a ring across the page.
-- **The rest of the page.** A wall clock that keeps time, a shelf of books with a plant, a light bulb that glows, a steaming mug, and a paper basket.
+- **The rest of the page.** A wall clock whose hour and minute hands show the real time on your computer, a shelf of books with a plant, a light bulb that glows, a steaming mug, and a paper basket.
 - **Hand-drawn look.** Every line is redrawn a few times a second, each time a hair differently, the way hand-drawn animation boils.
 - **Sound (optional).** A still room, soft key taps, and a chime. Turn it on with the speaker in the session's title bar.
 
