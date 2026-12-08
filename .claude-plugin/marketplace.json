@@ -1,0 +1,12 @@
+{
+  "name": "clawd-sketch-live",
+  "owner": { "name": "paul", "url": "https://claudefolio.com/u/paul" },
+  "metadata": { "description": "An unofficial hand-drawn Clawd fan theme for the Claude Code desktop app." },
+  "plugins": [
+    {
+      "name": "clawd-sketch-live",
+      "source": "./",
+      "description": "An unofficial fan theme: Clawd drawn in white and orange pencil at a laptop, with moods, a terminal in a thought bubble, and eyes that follow your pointer."
+    }
+  ]
+}

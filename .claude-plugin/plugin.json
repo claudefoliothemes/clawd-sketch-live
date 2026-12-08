@@ -1,0 +1,21 @@
+{
+  "name": "clawd-sketch-live",
+  "version": "0.1.0",
+  "description": "A sheet of dark sketchbook paper with Clawd drawn on it in white and orange pencil and kept moving live on your graphics card: Clawd sits at a desk behind a laptop, arms tapping at the keys, and a thought bubble over its head shows a terminal where a prompt is typed, an answer comes back line by line, and an orange cursor blinks. A mug steams on the desk, a wall clock keeps time, books and a plant sit on a shelf, and a light bulb glows. The lines are redrawn a few times a second, each time a hair differently, like hand-drawn animation. Clawd has moods: busy while it types, watching while the answer comes in, pleased with a heart over its head, and then sleepy, thrilled, or grumpy in turn. It watches your pointer, and a press startles it into a hop and sends a ring across the page. With quiet sound: a still room, soft key taps, and a chime. An unofficial fan theme, not made by or affiliated with Anthropic.",
+  "author": {
+    "name": "paul",
+    "url": "https://claudefolio.com/u/paul"
+  },
+  "homepage": "https://github.com/claudefoliothemes/clawd-sketch-live",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "backdrop",
+    "clawd",
+    "fan-theme",
+    "hand-drawn",
+    "sketch",
+    "shader"
+  ],
+  "repository": "https://github.com/claudefoliothemes/clawd-sketch-live"
+}
